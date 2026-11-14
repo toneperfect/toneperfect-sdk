@@ -18,66 +18,99 @@ Nothing below has been run. Prepared and checked on 2026-11-14 on branch `releas
 ## Why PyPI first, and soon
 
 On 2026-11-14 `https://pypi.org/pypi/toneperfect/json` returns 404: the name `toneperfect` is unclaimed and
-anyone can register it. The name is only reserved by the first upload (a "pending trusted publisher" does not
-reserve it). The website and the READMEs already say `pip install toneperfect`, so whoever uploads first owns
-what those instructions install.
+anyone can register it. Only the first successful upload reserves it. A "pending trusted publisher" on pypi.org
+does **not** reserve it: if someone else uploads `toneperfect` first, the pending publisher is void. The website
+and the READMEs already say `pip install toneperfect`, so whoever uploads first owns what those instructions
+install.
 
 ## The two commands
 
+PyPI is published by GitHub Actions with trusted publishing (no token); npm from this Mac.
+
 ```sh
-# PyPI (from this worktree)
-cd /Users/ulysse/Projects/toneperfect/wt-sdk-unified-1110/python && rm -rf dist && python3 -m venv /tmp/tp-release && /tmp/tp-release/bin/pip install -q build twine && /tmp/tp-release/bin/python -m build && /tmp/tp-release/bin/twine check --strict dist/* && /tmp/tp-release/bin/twine upload -u __token__ dist/*
+# PyPI: after the one-time pypi.org step in §1, push the release tag; .github/workflows/publish-pypi.yml uploads
+cd /Users/ulysse/Projects/toneperfect/toneperfect-sdk && git checkout main && git merge --ff-only release/0.3.0 && git tag -a v0.3.0 -m "TonePerfect SDKs 0.3.0" && git push origin main v0.3.0
 
 # npm (the toneperfect package is already ours: maintainer niktoneperfect)
-cd /Users/ulysse/Projects/toneperfect/wt-sdk-unified-1110/node && npm login && npm publish --access public
+cd /Users/ulysse/Projects/toneperfect/toneperfect-sdk/node && npm login && npm publish --access public
 ```
 
-`twine upload` asks for the password: paste the `pypi-…` token. `npm publish` asks for the 2FA code if the
-account has one (or add `--otp=123456`). Details and checks follow.
+`toneperfect-sdk/` has an uncommitted `README.md` edit on `main`: `git stash` first if the checkout refuses.
+`npm publish` asks for the 2FA code if the account has one (or add `--otp=123456`). Details and checks follow.
 
 ## 1. PyPI
 
-1. Create an account at https://pypi.org/account/register/ (or sign in). PyPI requires two-factor
-   authentication before it allows uploads: add an authenticator app or a security key under
-   https://pypi.org/manage/account/.
-2. Create an API token at https://pypi.org/manage/account/token/: name `toneperfect-upload`, scope
-   **Entire account** (a project-scoped token cannot exist before the project does). Copy the `pypi-…` value.
-3. Run the PyPI command above. Expected output ends with `View at: https://pypi.org/project/toneperfect/0.3.0/`.
-4. Check:
+### The publisher, once (pypi.org, by hand)
 
-   ```sh
-   python3 -m venv /tmp/tp-check && /tmp/tp-check/bin/pip install toneperfect==0.3.0 \
-     && /tmp/tp-check/bin/python -c "import toneperfect; print(toneperfect.__version__)"   # 0.3.0
-   ```
+History: the first public commit (2026-10-07, `ef18ea4`) had `.github/workflows/publish-pypi.yml`, and the
+owner registered a trusted publisher for `vm542/toneperfect-sdk`. A later commit deleted that workflow, the
+workflow never ran, the repository has since moved to `toneperfect/toneperfect-sdk`, and no GitHub environment
+`pypi` exists yet. `release/0.3.0` restores the workflow (build, tests, `twine check`, then upload). A publisher
+registered for `vm542/...` no longer matches: GitHub now signs the job as `toneperfect/toneperfect-sdk`.
 
-5. Tighten the token: delete the account-wide token, create one scoped to the project `toneperfect`, and
-   keep it with the other secrets. Optional, for later releases without tokens: on
-   https://pypi.org/manage/project/toneperfect/settings/publishing/ add a GitHub trusted publisher
-   (owner `toneperfect`, repository `toneperfect-sdk`, a release workflow you add then).
+1. Sign in at https://pypi.org (two-factor authentication is required) and open
+   https://pypi.org/manage/account/publishing/.
+2. Under "Pending publishers", delete any entry for `vm542` / `toneperfect-sdk`.
+3. Add a new pending publisher, GitHub tab, exactly:
+
+   | Field | Value |
+   | --- | --- |
+   | PyPI Project Name | `toneperfect` |
+   | Owner | `toneperfect` |
+   | Repository name | `toneperfect-sdk` |
+   | Workflow name | `publish-pypi.yml` |
+   | Environment name | `pypi` |
+
+4. Optional: on GitHub, Settings → Environments → `pypi` → "Required reviewers" = you, so a tag cannot publish
+   without a click. (The first run creates the environment if it does not exist.)
+
+### Release
+
+Push the tag (command above). Actions → `publish-pypi` must go green; it ends with the upload to
+https://pypi.org/project/toneperfect/0.3.0/. The upload makes `toneperfect` a real project owned by your
+account, and the pending publisher becomes its permanent trusted publisher. A later Python-only release can use
+a `python-vX.Y.Z` tag or "Run workflow" by hand.
+
+Check:
+
+```sh
+python3 -m venv /tmp/tp-check && /tmp/tp-check/bin/pip install toneperfect==0.3.0 \
+  && /tmp/tp-check/bin/python -c "import toneperfect; print(toneperfect.__version__)"   # 0.3.0
+```
+
+### Fallback: upload from this Mac with a token
+
+If the workflow fails, or you need the name claimed before pushing anything, upload the same files by hand.
+Create a token at https://pypi.org/manage/account/token/ (scope "Entire account": a project-scoped token cannot
+exist before the project does), then:
+
+```sh
+cd /Users/ulysse/Projects/toneperfect/wt-sdk-unified-1110/python && rm -rf dist && python3 -m venv /tmp/tp-release && /tmp/tp-release/bin/pip install -q build twine && /tmp/tp-release/bin/python -m build && /tmp/tp-release/bin/twine check --strict dist/* && /tmp/tp-release/bin/twine upload -u __token__ dist/*
+```
+
+`twine` asks for the password: paste the `pypi-…` token. Delete the token afterwards. If you upload by hand
+first, add the trusted publisher under the project instead (https://pypi.org/manage/project/toneperfect/settings/publishing/,
+same five values) and the tag's workflow run will fail with "file already exists" for 0.3.0, which is harmless.
 
 ## 2. npm
 
 1. `npm login` opens the browser for the account that owns `toneperfect` (`npm view toneperfect maintainers`
    shows `niktoneperfect`). `npm whoami` must print that name.
-2. Run the npm command above from `node/`. `npm pack --dry-run` first if you want to see the 11 files.
+2. Run the npm command above (after the merge, so it publishes the 0.3.0 files). `npm pack --dry-run` first if you want to see the 11 files.
 3. Check: `npm view toneperfect version` prints `0.3.0`. The 0.1.0 page is replaced as the default.
 
-## 3. Tag and push the source
+## 3. Go tag and the rest
 
-The package pages link to `https://github.com/toneperfect/toneperfect-sdk` and its `CHANGELOG.md`, whose `main`
-is still the 0.1.0 commit. Push the release so those links show 0.3.0:
+The PyPI command pushed `main` and `v0.3.0`, so the package pages' links to
+`https://github.com/toneperfect/toneperfect-sdk` and its `CHANGELOG.md` show 0.3.0. The Go module (new path
+`github.com/toneperfect/toneperfect-sdk/go`) needs its own tag, and Packagist reads `v0.3.0`:
 
 ```sh
 cd /Users/ulysse/Projects/toneperfect/toneperfect-sdk
-git fetch origin && git checkout main
-git merge --ff-only release/0.3.0      # the worktree's branch; README.md has an uncommitted edit here, stash it first if git refuses
-git tag -a v0.3.0 -m "TonePerfect SDKs 0.3.0"
-git tag -a go/v0.3.0 -m "TonePerfect Go module 0.3.0"
-git push origin main v0.3.0 go/v0.3.0
+git tag -a go/v0.3.0 -m "TonePerfect Go module 0.3.0" && git push origin go/v0.3.0
 ```
 
-This also releases the Go module at its new path `github.com/toneperfect/toneperfect-sdk/go`
-(`RELEASE.md` §6) and is the precondition for Packagist (§4).
+Then `RELEASE.md` §3–6 (RubyGems, Packagist, pub.dev, Go proxy).
 
 ## 4. Then the website
 
