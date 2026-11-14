@@ -93,7 +93,7 @@ site commit that switches `/sdk/` and the docs to `pip install toneperfect` / `n
 
 ## Next release
 
-Bump the version in `python/pyproject.toml` and `python/src/toneperfect.py` (`__version__`), `node/package.json`
+Bump the version in `python/pyproject.toml` and `python/src/toneperfect/__init__.py` (`__version__`), `node/package.json`
 and `node/index.cjs` (`VERSION`), `dart/pubspec.yaml` and `dart/lib/toneperfect.dart` (`toneperfectVersion`),
 `ruby/lib/toneperfect.rb` (`VERSION`), `php/src/TonePerfect.php` (`VERSION`) and `go/toneperfect.go` (`Version`);
 add a CHANGELOG entry; tag `vX.Y.Z` and `go/vX.Y.Z`.

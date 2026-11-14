@@ -7,7 +7,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOURCES = {
     "python/pyproject.toml": r'^version = "([^"]+)"',
-    "python/src/toneperfect.py": r'^__version__ = "([^"]+)"',
+    "python/src/toneperfect/__init__.py": r'^__version__ = "([^"]+)"',
     "node/index.cjs": r"^const VERSION = '([^']+)'",
     "dart/pubspec.yaml": r"^version: (\S+)",
     "dart/lib/toneperfect.dart": r"^const String toneperfectVersion = '([^']+)'",

@@ -1,19 +1,20 @@
-# TonePerfect Python client
+# TonePerfect: pronunciation assessment API client for Python
 
-Client for the [TonePerfect pronunciation assessment API](https://api.toneperfect.app): send a short recording
-and the text it should contain, get 0–100 scores for the sentence, every word and every sound, with Mandarin
-initial, final and tone per syllable. 10 languages. One file, standard library only, Python 3.9+.
+Python client for the [TonePerfect pronunciation assessment API](https://api.toneperfect.app). Send a short
+recording and the text it should contain; get 0–100 pronunciation scores for the sentence, every word and every
+sound (phoneme), the expected vs heard sound, and for Mandarin the initial, final and tone of each syllable.
+10 languages: Mandarin Chinese, English, Spanish, French, German, Japanese, Korean, Russian, Italian, Portuguese.
+Standard library only (no dependencies), typed, Python 3.9+.
 
 ```sh
 pip install toneperfect
 ```
 
-## Try it with a test key
+## Quickstart
 
-[Sign up](https://api.toneperfect.app/signup) (50 free credits, no card), then in the dashboard open
-**API keys** and create a **test key** (`tp_test_…`). A test key runs the real request path but returns a
-fixed example result: it never scores your audio and never spends credits. Swap in a live key
-(`tp_live_…`) for real scores. Keep keys on a server.
+[Sign up](https://api.toneperfect.app/signup) (50 free credits, no card) and create an API key in the dashboard.
+A **test key** (`tp_test_…`) runs the real request path but returns a fixed example result: it never scores your
+audio and never spends credits. A live key (`tp_live_…`) gives real scores. Keep keys on a server.
 
 ```sh
 export TONEPERFECT_API_KEY="tp_test_..."
@@ -112,4 +113,12 @@ Command line: `python -m toneperfect lint "你好" --language zh-CN` (or `tonepe
 
 Grades are display scores calibrated per language against native references, not accuracy percentages and not
 comparable across vendors. Every language pack is labelled `experimental` in `/v1/capabilities`.
-Docs: https://api.toneperfect.app/docs · MIT licence · nik@toneperfect.app
+
+## Pricing
+
+Every account starts with 50 free credits (no card). Plans: Starter $10/month (2,500 credits), Builder $50/month
+(15,000), Scale $150/month (50,000). One credit is one recording of up to 15 seconds; failed and unassessable
+requests are free. Details: https://api.toneperfect.app/pricing/
+
+Docs: https://api.toneperfect.app/docs · Source: https://github.com/toneperfect/toneperfect-sdk · MIT licence ·
+nik@toneperfect.app

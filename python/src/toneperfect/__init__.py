@@ -34,7 +34,7 @@ import socket
 import time
 import uuid
 from dataclasses import dataclass, field
-from typing import IO, Any, Dict, List, Mapping, Optional, Union
+from typing import IO, Any, Dict, Iterable, List, Mapping, Optional, TextIO, Tuple, Type, Union
 from urllib import request as _request
 from urllib.error import HTTPError, URLError
 
@@ -117,7 +117,8 @@ class TonePerfectError(Exception):
         self.body: Dict[str, Any] = body or {}
         #: The Idempotency-Key of the attempt (assess only).
         self.idempotency_key = idempotency_key
-        error = self.body.get("error") if isinstance(self.body.get("error"), dict) else {}
+        raw_error = self.body.get("error")
+        error: Dict[str, Any] = raw_error if isinstance(raw_error, dict) else {}
         #: ``req_…`` result id when the failure was stored under the key.
         self.id: Optional[str] = self.body.get("id") if isinstance(self.body.get("id"), str) else None
         self.billing: Optional[Dict[str, Any]] = self.body.get("billing") if isinstance(self.body.get("billing"), dict) else None
@@ -181,7 +182,7 @@ class APIConnectionError(TonePerfectError):
     retries with the same key: a finished result comes back once, charged once."""
 
 
-def _error_class(status: int):
+def _error_class(status: int) -> Type[TonePerfectError]:
     if status == 0:
         return APIConnectionError
     if status == 401:
@@ -242,7 +243,8 @@ class Word(_Row):
 
     @classmethod
     def from_dict(cls, d: Dict[str, Any]) -> "Word":
-        units = d.get("phones") if d.get("phones") is not None else d.get("units") or []
+        units = d.get("phones") if isinstance(d.get("phones"), list) else d.get("units")
+        units = units if isinstance(units, list) else []
         return cls(d.get("word", d.get("text")), d.get("score"), d.get("start_ms"), d.get("end_ms"), d.get("decision"),
                    d.get("pinyin"), [Phone.from_dict(u) for u in units if isinstance(u, dict)], d)
 
@@ -432,7 +434,8 @@ class TonePerfect:
 
     # ---- transport ----
 
-    def _call(self, method: str, path: str, body: Optional[bytes], headers: Mapping[str, str], key: Optional[str] = None):
+    def _call(self, method: str, path: str, body: Optional[bytes], headers: Mapping[str, str],
+              key: Optional[str] = None) -> Tuple[Dict[str, Any], int, Dict[str, str]]:
         attempt = 0
         while True:
             try:
@@ -446,7 +449,8 @@ class TonePerfect:
                 time.sleep(_backoff(error, attempt))
                 attempt += 1
 
-    def _send(self, method: str, path: str, body: Optional[bytes], headers: Mapping[str, str]):
+    def _send(self, method: str, path: str, body: Optional[bytes],
+              headers: Mapping[str, str]) -> Tuple[int, Dict[str, str], bytes]:
         req = _request.Request(self.base_url + path, data=body, method=method)
         req.add_header("Accept", "application/json")
         req.add_header("User-Agent", self.user_agent)
@@ -499,26 +503,27 @@ class TonePerfect:
 
 def _backoff(error: TonePerfectError, attempt: int) -> float:
     if error.retry_after is not None:
-        return max(0.0, min(error.retry_after, 30.0))
+        return max(0.0, min(float(error.retry_after), 30.0))
     base = 2.0 if error.code == "engine_unavailable" else 0.5
-    return min(base * (2 ** attempt), 8.0) + random.uniform(0, 0.25)
+    return min(base * (2.0 ** attempt), 8.0) + random.uniform(0, 0.25)
 
 
-def _read_audio(audio: AudioInput):
+def _read_audio(audio: AudioInput) -> Tuple[bytes, Optional[str]]:
     if isinstance(audio, (bytes, bytearray)):
         return bytes(audio), None
     if hasattr(audio, "read"):
-        data = audio.read()  # type: ignore[union-attr]
+        data = audio.read()
         if isinstance(data, str):
             raise TypeError("Open audio files in binary mode ('rb').")
         name = getattr(audio, "name", None)
         return data, os.path.basename(name) if isinstance(name, str) else None
-    path = os.fspath(audio)  # type: ignore[arg-type]
+    path = os.fspath(audio)
     with open(path, "rb") as handle:
         return handle.read(), os.path.basename(path)
 
 
-def _multipart(fields: Mapping[str, str], file_field: str, filename: str, content_type: str, data: bytes):
+def _multipart(fields: Mapping[str, str], file_field: str, filename: str, content_type: str,
+               data: bytes) -> Tuple[bytes, str]:
     boundary = "----toneperfect" + secrets.token_hex(16)
     out = io.BytesIO()
     for name, value in fields.items():
@@ -534,7 +539,7 @@ def _multipart(fields: Mapping[str, str], file_field: str, filename: str, conten
 
 # ---------------------------------------------------------------- command line: python -m toneperfect lint ...
 
-def _lint_items(texts, path, language, pinyin):
+def _lint_items(texts: Iterable[str], path: Optional[str], language: str, pinyin: str) -> List[Dict[str, str]]:
     import csv
     items = [{"text": t, "language": language, "pinyin": pinyin} for t in texts]
     if path:
@@ -560,7 +565,7 @@ def _lint_items(texts, path, language, pinyin):
     return items
 
 
-def main(argv=None, client: Optional["TonePerfect"] = None, out=None) -> int:
+def main(argv: Optional[List[str]] = None, client: Optional["TonePerfect"] = None, out: Optional[TextIO] = None) -> int:
     """``python -m toneperfect lint TEXT... [--file F] [--language L] [--pinyin P] [--json]``.
 
     Exit 0 = every text passes, 1 = at least one error, 2 = usage or network problem.

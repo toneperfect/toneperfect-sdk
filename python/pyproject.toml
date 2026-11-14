@@ -5,35 +5,55 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "toneperfect"
 version = "0.3.0"
-description = "Client for the TonePerfect pronunciation assessment API, 10 languages: sentence, word and sound scores for a recording of a known text."
+description = "Pronunciation assessment API client: sentence, word and phoneme scores in 10 languages, Mandarin initial, final and tone per syllable."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.9"
 authors = [{ name = "TonePerfect", email = "nik@toneperfect.app" }]
-keywords = ["pronunciation", "speech", "assessment", "mandarin", "tones", "language-learning", "api", "pronunciation-assessment", "speech-assessment", "sdk"]
+keywords = [
+  "pronunciation", "pronunciation assessment", "pronunciation scoring", "pronunciation-assessment", "phoneme",
+  "speech", "speech assessment", "mandarin", "mandarin tones", "chinese", "pinyin", "language learning", "esl", "api", "sdk",
+]
 classifiers = [
-  "Development Status :: 3 - Alpha",
+  "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",
+  "Intended Audience :: Education",
+  "Operating System :: OS Independent",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3 :: Only",
-  "Topic :: Multimedia :: Sound/Audio :: Speech",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
   "Topic :: Education",
+  "Topic :: Education :: Computer Aided Instruction (CAI)",
+  "Topic :: Multimedia :: Sound/Audio :: Speech",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Natural Language :: English",
+  "Typing :: Typed",
 ]
 dependencies = []
 
 [project.urls]
 Homepage = "https://api.toneperfect.app"
 Documentation = "https://api.toneperfect.app/docs"
-Methodology = "https://api.toneperfect.app/methodology/"
-SDKs = "https://api.toneperfect.app/sdk/"
-Source = "https://github.com/vm542/toneperfect-sdk"
-Changelog = "https://github.com/vm542/toneperfect-sdk/blob/main/CHANGELOG.md"
+Quickstart = "https://api.toneperfect.app/quickstart/"
 Pricing = "https://api.toneperfect.app/pricing/"
+Methodology = "https://api.toneperfect.app/methodology/"
+Repository = "https://github.com/toneperfect/toneperfect-sdk"
+Issues = "https://github.com/toneperfect/toneperfect-sdk/issues"
+Changelog = "https://github.com/toneperfect/toneperfect-sdk/blob/main/CHANGELOG.md"
 
 [project.scripts]
 toneperfect-lint = "toneperfect:_lint_entry"
 
 [tool.setuptools]
-py-modules = ["toneperfect"]
 package-dir = {"" = "src"}
+packages = ["toneperfect"]
+
+[tool.setuptools.package-data]
+toneperfect = ["py.typed"]
