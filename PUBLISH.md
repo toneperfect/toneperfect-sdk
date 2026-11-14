@@ -35,7 +35,9 @@ cd /Users/ulysse/Projects/toneperfect/toneperfect-sdk && git checkout main && gi
 cd /Users/ulysse/Projects/toneperfect/toneperfect-sdk/node && npm login && npm publish --access public
 ```
 
-`toneperfect-sdk/` has an uncommitted `README.md` edit on `main`: `git stash` first if the checkout refuses.
+`toneperfect-sdk/` has an uncommitted `README.md` edit on `main` (a 0.1.0-era "install after publication" note that
+the 0.3.0 README replaces). The merge refuses while it is there: drop it first with
+`git -C /Users/ulysse/Projects/toneperfect/toneperfect-sdk checkout -- README.md`.
 `npm publish` asks for the 2FA code if the account has one (or add `--otp=123456`). Details and checks follow.
 
 ## 1. PyPI
