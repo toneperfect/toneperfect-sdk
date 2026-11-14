@@ -43,7 +43,8 @@ cd /Users/ulysse/Projects/toneperfect/toneperfect-sdk/node && npm login && npm p
 ### The publisher, once (pypi.org, by hand)
 
 History: the first public commit (2026-10-07, `ef18ea4`) had `.github/workflows/publish-pypi.yml`, and the
-owner registered a trusted publisher for `vm542/toneperfect-sdk`. A later commit deleted that workflow, the
+handover notes say a trusted publisher was registered for `vm542/toneperfect-sdk` (pending publishers are not
+public, so this could not be checked from here). A later commit deleted that workflow, the
 workflow never ran, the repository has since moved to `toneperfect/toneperfect-sdk`, and no GitHub environment
 `pypi` exists yet. `release/0.3.0` restores the workflow (build, tests, `twine check`, then upload). A publisher
 registered for `vm542/...` no longer matches: GitHub now signs the job as `toneperfect/toneperfect-sdk`.
