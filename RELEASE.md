@@ -1,6 +1,6 @@
 # Releasing the TonePerfect SDKs (0.3.0)
 
-Owner-only steps. Nothing here has been run: no package is published, no registry account was created, and this
+Owner-only steps. For PyPI and npm alone, `PUBLISH.md` is the short path (two commands). Nothing here has been run: no package is published, no registry account was created, and this
 branch (`release/0.3.0`) is not pushed. All six clients carry version 0.3.0.
 
 State on 2026-11-10: npm `toneperfect` 0.1.0 and pub.dev `toneperfect` 0.1.1 are ours; PyPI `toneperfect`,
