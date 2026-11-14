@@ -5,7 +5,7 @@ and the text it should contain, get 0–100 scores for the sentence, every word 
 initial, final and tone per syllable. 10 languages. One file, standard library only, Go 1.21+.
 
 ```sh
-go get github.com/vm542/toneperfect-sdk/go@v0.3.0
+go get github.com/toneperfect/toneperfect-sdk/go@v0.3.0
 ```
 
 ## Try it with a test key
@@ -28,7 +28,7 @@ import (
 	"fmt"
 	"log"
 
-	toneperfect "github.com/vm542/toneperfect-sdk/go"
+	toneperfect "github.com/toneperfect/toneperfect-sdk/go"
 )
 
 func main() {
@@ -77,7 +77,7 @@ import (
 	"fmt"
 	"time"
 
-	toneperfect "github.com/vm542/toneperfect-sdk/go"
+	toneperfect "github.com/toneperfect/toneperfect-sdk/go"
 )
 
 func main() {
@@ -107,7 +107,7 @@ import (
 	"context"
 	"fmt"
 
-	toneperfect "github.com/vm542/toneperfect-sdk/go"
+	toneperfect "github.com/toneperfect/toneperfect-sdk/go"
 )
 
 func main() {
@@ -134,7 +134,7 @@ import (
 	"context"
 	"fmt"
 
-	toneperfect "github.com/vm542/toneperfect-sdk/go"
+	toneperfect "github.com/toneperfect/toneperfect-sdk/go"
 )
 
 func main() {

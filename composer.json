@@ -18,8 +18,8 @@
     "support": {
         "email": "nik@toneperfect.app",
         "docs": "https://api.toneperfect.app/docs",
-        "source": "https://github.com/vm542/toneperfect-sdk/tree/main/php",
-        "issues": "https://github.com/vm542/toneperfect-sdk/issues"
+        "source": "https://github.com/toneperfect/toneperfect-sdk/tree/main/php",
+        "issues": "https://github.com/toneperfect/toneperfect-sdk/issues"
     },
     "authors": [
         {

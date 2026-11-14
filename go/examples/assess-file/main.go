@@ -10,7 +10,7 @@ import (
 	"fmt"
 	"os"
 
-	toneperfect "github.com/vm542/toneperfect-sdk/go"
+	toneperfect "github.com/toneperfect/toneperfect-sdk/go"
 )
 
 func main() {

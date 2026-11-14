@@ -15,7 +15,7 @@ All six clients are version **0.3.0** and share one design (see below). Each REA
 | Dart 3 / Flutter | `dart pub add toneperfect` | [`dart/`](dart/) |
 | Ruby 3.0+ (stdlib only) | `gem install toneperfect` | [`ruby/`](ruby/) |
 | PHP 8.0+ (ext-curl, no deps) | `composer require toneperfect/toneperfect` | [`php/`](php/) |
-| Go 1.21+ (stdlib only) | `go get github.com/vm542/toneperfect-sdk/go@v0.3.0` | [`go/`](go/) |
+| Go 1.21+ (stdlib only) | `go get github.com/toneperfect/toneperfect-sdk/go@v0.3.0` | [`go/`](go/) |
 
 ```python
 from toneperfect import TonePerfect

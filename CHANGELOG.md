@@ -16,7 +16,7 @@ packages on npm and pub.dev and the single-file "0.2" clients the website served
 - `lint()`, `status()`, `compact`, `test_outcome`, audio type from the file name, extra headers,
   `TONEPERFECT_BASE_URL`. Default timeout 60 s.
 - Idempotency keys are UUIDs; any 1–255 printable ASCII key is accepted (the API is the judge).
-- Go: module path `github.com/vm542/toneperfect-sdk/go`. Ruby: 3.0+. PHP: `composer.json` at the repository root.
+- Go: module path `github.com/toneperfect/toneperfect-sdk/go`. Ruby: 3.0+. PHP: `composer.json` at the repository root.
 
 ## 0.1.x
 

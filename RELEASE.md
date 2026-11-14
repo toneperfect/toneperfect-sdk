@@ -5,7 +5,7 @@ branch (`release/0.3.0`) is not pushed. All six clients carry version 0.3.0.
 
 State on 2026-11-10: npm `toneperfect` 0.1.0 and pub.dev `toneperfect` 0.1.1 are ours; PyPI `toneperfect`,
 RubyGems `toneperfect` and Packagist `toneperfect/toneperfect` are unclaimed (404); the Go module had a placeholder
-path. The GitHub repository `vm542/toneperfect-sdk` is public and still at the first 0.1.0 commit.
+path. The GitHub repository `toneperfect/toneperfect-sdk` is public and still at the first 0.1.0 commit.
 
 ## 0. Check, then push the repository and the tags
 
@@ -61,7 +61,7 @@ gem list -r toneperfect                   # expect toneperfect (0.3.0)
 `composer.json` is at the repository root (Packagist reads only the root) and autoloads `php/src/TonePerfect.php`.
 After step 0 pushed tag `v0.3.0`:
 
-1. https://packagist.org/packages/submit → Repository URL `https://github.com/vm542/toneperfect-sdk` → Check → Submit.
+1. https://packagist.org/packages/submit → Repository URL `https://github.com/toneperfect/toneperfect-sdk` → Check → Submit.
 2. On the package page, enable the GitHub service hook (or `Settings → Webhooks` on GitHub with Packagist's URL)
    so later tags update it.
 3. Check: `composer show -a toneperfect/toneperfect` lists `v0.3.0`.
@@ -75,15 +75,15 @@ dart pub publish --dry-run                # "Package has 0 warnings" from a clea
 dart pub publish
 ```
 
-## 6. Go (`github.com/vm542/toneperfect-sdk/go`)
+## 6. Go (`github.com/toneperfect/toneperfect-sdk/go`)
 
 No account. Step 0 pushed `go/v0.3.0`; ask the proxy to fetch it so pkg.go.dev indexes it:
 
 ```sh
-GOPROXY=https://proxy.golang.org go list -m github.com/vm542/toneperfect-sdk/go@v0.3.0
+GOPROXY=https://proxy.golang.org go list -m github.com/toneperfect/toneperfect-sdk/go@v0.3.0
 ```
 
-Then https://pkg.go.dev/github.com/vm542/toneperfect-sdk/go shows 0.3.0 within minutes.
+Then https://pkg.go.dev/github.com/toneperfect/toneperfect-sdk/go shows 0.3.0 within minutes.
 
 ## 7. The website
 

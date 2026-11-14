@@ -3,8 +3,8 @@ description: "Client for the TonePerfect pronunciation assessment API, 10 langua
 version: 0.3.0
 homepage: https://api.toneperfect.app
 documentation: https://api.toneperfect.app/docs
-repository: https://github.com/vm542/toneperfect-sdk/tree/main/dart
-issue_tracker: https://github.com/vm542/toneperfect-sdk/issues
+repository: https://github.com/toneperfect/toneperfect-sdk/tree/main/dart
+issue_tracker: https://github.com/toneperfect/toneperfect-sdk/issues
 topics:
   - pronunciation
   - speech

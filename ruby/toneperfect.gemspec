@@ -16,8 +16,8 @@ Gem::Specification.new do |spec|
   spec.metadata = {
     "homepage_uri" => "https://api.toneperfect.app",
     "documentation_uri" => "https://api.toneperfect.app/docs",
-    "source_code_uri" => "https://github.com/vm542/toneperfect-sdk/tree/main/ruby",
-    "changelog_uri" => "https://github.com/vm542/toneperfect-sdk/blob/main/CHANGELOG.md",
+    "source_code_uri" => "https://github.com/toneperfect/toneperfect-sdk/tree/main/ruby",
+    "changelog_uri" => "https://github.com/toneperfect/toneperfect-sdk/blob/main/CHANGELOG.md",
     "rubygems_mfa_required" => "true"
   }
   spec.files = Dir["lib/**/*.rb", "examples/**/*.rb", "README.md", "LICENSE"]

@@ -30,7 +30,7 @@ sys.path.insert(0, os.path.join(ROOT, "testing"))
 import mock_api  # noqa: E402
 
 TAGS = {"python": ("python",), "node": ("js", "javascript"), "go": ("go",), "ruby": ("ruby",), "php": ("php",), "dart": ("dart",)}
-GO_MODULE = "github.com/vm542/toneperfect-sdk/go"
+GO_MODULE = "github.com/toneperfect/toneperfect-sdk/go"
 LIVE = "https://api.toneperfect.app"
 
 
