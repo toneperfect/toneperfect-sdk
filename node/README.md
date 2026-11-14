@@ -1,8 +1,10 @@
-# TonePerfect Node.js client
+# TonePerfect: pronunciation assessment API client for Node.js
 
-Client for the [TonePerfect pronunciation assessment API](https://api.toneperfect.app): send a short recording
-and the text it should contain, get 0–100 scores for the sentence, every word and every sound, with Mandarin
-initial, final and tone per syllable. 10 languages. Node 18+, ESM and CommonJS, TypeScript types, no dependencies.
+Node.js client for the [TonePerfect pronunciation assessment API](https://api.toneperfect.app). Send a short
+recording and the text it should contain; get 0–100 pronunciation scores for the sentence, every word and every
+sound (phoneme), the expected vs heard sound, and for Mandarin the initial, final and tone of each syllable.
+10 languages: Mandarin Chinese, English, Spanish, French, German, Japanese, Korean, Russian, Italian, Portuguese.
+Node 18+, ESM and CommonJS, TypeScript types, no dependencies.
 
 ```sh
 npm install toneperfect
@@ -111,4 +113,12 @@ Command line: `npx toneperfect-lint "你好" --language zh-CN`, or `--file lesso
 
 Grades are display scores calibrated per language against native references, not accuracy percentages and not
 comparable across vendors. Every language pack is labelled `experimental` in `/v1/capabilities`.
-Docs: https://api.toneperfect.app/docs · MIT licence · nik@toneperfect.app
+
+## Pricing
+
+Every account starts with 50 free credits (no card). Plans: Starter $10/month (2,500 credits), Builder $50/month
+(15,000), Scale $150/month (50,000). One credit is one recording of up to 15 seconds; failed and unassessable
+requests are free. Details: https://api.toneperfect.app/pricing/
+
+Docs: https://api.toneperfect.app/docs · Source: https://github.com/toneperfect/toneperfect-sdk · MIT licence ·
+nik@toneperfect.app

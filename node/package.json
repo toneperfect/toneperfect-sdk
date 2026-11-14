@@ -1,23 +1,35 @@
 {
   "name": "toneperfect",
   "version": "0.3.0",
-  "description": "Client for the TonePerfect pronunciation assessment API, 10 languages: sentence, word and sound scores, Mandarin initial/final/tone per syllable.",
+  "description": "Pronunciation assessment API client: sentence, word and phoneme scores in 10 languages, Mandarin initial, final and tone per syllable. TypeScript types, no dependencies.",
   "license": "MIT",
   "author": "TonePerfect <nik@toneperfect.app>",
-  "homepage": "https://api.toneperfect.app",
+  "homepage": "https://api.toneperfect.app/docs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/toneperfect/toneperfect-sdk.git",
+    "directory": "node"
+  },
   "bugs": {
+    "url": "https://github.com/toneperfect/toneperfect-sdk/issues",
     "email": "nik@toneperfect.app"
   },
   "keywords": [
     "pronunciation",
     "pronunciation-assessment",
+    "pronunciation-scoring",
+    "phoneme",
     "speech",
     "speech-assessment",
     "mandarin",
-    "tones",
+    "mandarin-tones",
+    "chinese",
+    "pinyin",
     "language-learning",
+    "esl",
     "api",
-    "sdk"
+    "sdk",
+    "typescript"
   ],
   "main": "./index.cjs",
   "module": "./index.mjs",
@@ -50,6 +62,9 @@
     "LICENSE",
     "examples"
   ],
+  "bin": {
+    "toneperfect-lint": "./bin/toneperfect-lint.cjs"
+  },
   "engines": {
     "node": ">=18"
   },
@@ -57,13 +72,5 @@
     "test": "node --test test/*.test.mjs"
   },
   "dependencies": {},
-  "devDependencies": {},
-  "bin": {
-    "toneperfect-lint": "./bin/toneperfect-lint.cjs"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/vm542/toneperfect-sdk.git",
-    "directory": "node"
-  }
+  "devDependencies": {}
 }
