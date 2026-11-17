@@ -198,7 +198,7 @@ module TonePerfect
     def engine = data.dig("engine_route", "engine") || headers["x-toneperfect-engine"]
     # true for a fixed example response from a tp_test_ key.
     def test? = data["test"] == true
-    def compact? = data["schema"] == "toneperfect.compact.v1"
+    def compact? = data["schema"].to_s.start_with?("toneperfect.compact.")
   end
 
   Response = Struct.new(:status, :headers, :body)

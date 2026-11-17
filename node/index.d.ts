@@ -45,7 +45,7 @@ export interface AssessFields {
   idempotencyKey?: string;
   filename?: string;
   contentType?: string;
-  /** Ask for the stable compact schema (toneperfect.compact.v1). */
+  /** Ask for the stable compact schema (toneperfect.compact.v2 by default since 2026-11-17; v1 with TonePerfect-Version: 1). */
   compact?: boolean;
   /** tp_test_ keys only. */
   testOutcome?: TestOutcome;

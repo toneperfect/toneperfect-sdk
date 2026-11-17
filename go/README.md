@@ -56,7 +56,7 @@ zero), `Scores` (0–100; `nil` = not measured by this pack) and `Overall()`, `W
 `EndMs`, `Decision`, `Pinyin`, `Phones`), `Phones` (`Dimension`, `Expected`, `Heard`, `Score`, `Decision`),
 `Billing` (`Credits`, `BalanceCredits`, `FreeCredits`, `Source`: `free`, `plan` or `test`), `Warnings`,
 `Engine()`, `ModelVersion`, `ID`, `Replayed`, `Test`, and `Raw` with `Decode(&v)` for any other field. Act on
-`Decision`, not on every low grade. `Compact: true` asks for the `toneperfect.compact.v1` schema; the same
+`Decision`, not on every low grade. `Compact: true` asks for the `toneperfect.compact.v2` schema (`v1` with the header `TonePerfect-Version: 1`); the same
 fields are filled.
 
 ## Errors, retries and timeouts

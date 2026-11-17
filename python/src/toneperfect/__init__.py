@@ -334,7 +334,7 @@ class Assessment:
 
     @property
     def compact(self) -> bool:
-        return self.data.get("schema") == "toneperfect.compact.v1"
+        return str(self.data.get("schema") or "").startswith("toneperfect.compact.")
 
 
 # ---------------------------------------------------------------- client
@@ -396,7 +396,8 @@ class TonePerfect:
             automatic retries. Pass your own to resend the same recording safely across restarts.
         :param filename: file name sent with the audio (defaults to the path's name, else ``recording``).
         :param content_type: audio media type (defaults from the file extension).
-        :param compact: ask for the stable compact schema (``toneperfect.compact.v1``).
+        :param compact: ask for the stable compact schema (``toneperfect.compact.v2`` by default since
+            2026-11-17, ``toneperfect.compact.v1`` with the header ``TonePerfect-Version: 1``).
         :param test_outcome: ``tp_test_`` keys only: one of :data:`TEST_OUTCOMES`, to rehearse error handling.
         :raises TonePerfectError: a subclass per status (see the module docs); transport failures raise
             :class:`APIConnectionError`.

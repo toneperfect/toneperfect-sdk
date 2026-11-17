@@ -251,7 +251,10 @@ class Assessment {
 
   /// true for a fixed example response from a `tp_test_` key.
   bool get test => data['test'] == true;
-  bool get compact => data['schema'] == 'toneperfect.compact.v1';
+  bool get compact {
+    final schema = data['schema'];
+    return schema is String && schema.startsWith('toneperfect.compact.');
+  }
 }
 
 /// Client for https://api.toneperfect.app.
@@ -309,7 +312,7 @@ class TonePerfect {
   /// [language] is required: `zh-CN`, `en-US`, `fr-FR`, `es-419`, `de-DE`, `it-IT`, `pt-BR`, `ru-RU`, `ko-KR`
   /// or `ja-JP`. [text] is what the learner was asked to say (Mandarin may send toned [pinyin] instead).
   /// [idempotencyKey] is made for you and reused by the automatic retries. [compact] asks for the stable
-  /// `toneperfect.compact.v1` schema. [testOutcome] rehearses an outcome with a `tp_test_` key.
+  /// `toneperfect.compact.v2` schema (`v1` with `TonePerfect-Version: 1`). [testOutcome] rehearses an outcome with a `tp_test_` key.
   Future<Assessment> assess(
     List<int> audio, {
     required String language,

@@ -229,7 +229,7 @@ class Assessment
     public function engine(): ?string { return $this->data['engine_route']['engine'] ?? ($this->headers['x-toneperfect-engine'] ?? null); }
     /** true for a fixed example response from a tp_test_ key. */
     public function test(): bool { return ($this->data['test'] ?? false) === true; }
-    public function compact(): bool { return ($this->data['schema'] ?? null) === 'toneperfect.compact.v1'; }
+    public function compact(): bool { return str_starts_with((string) ($this->data['schema'] ?? ''), 'toneperfect.compact.'); }
 }
 
 class Client

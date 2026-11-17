@@ -122,7 +122,7 @@ func TestCompactMapsToTheSameFields(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if res.Schema != "toneperfect.compact.v1" || len(res.Words) != 4 || res.Words[1].Word != "like" || res.Words[1].Phones[0].Dimension != "phoneme" {
+		if !res.IsCompact() || res.Schema != "toneperfect.compact.v2" || len(res.Words) != 4 || res.Words[1].Word != "like" || res.Words[1].Phones[0].Dimension != "phoneme" {
 			t.Fatalf("compact: %+v", res.Words)
 		}
 	})

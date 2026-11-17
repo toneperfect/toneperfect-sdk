@@ -144,7 +144,7 @@ class Assessment {
   get engine() { return (this.data.engine_route && this.data.engine_route.engine) || this.headers.get('x-toneperfect-engine') || null; }
   /** true for a fixed example response from a tp_test_ key (no audio scored, nothing charged). */
   get test() { return this.data.test === true; }
-  get compact() { return this.data.schema === 'toneperfect.compact.v1'; }
+  get compact() { return typeof this.data.schema === 'string' && this.data.schema.startsWith('toneperfect.compact.'); }
 }
 
 async function toBlob(audio, contentType) {
@@ -207,7 +207,7 @@ class TonePerfect {
    * @param {string} [fields.idempotencyKey]  one per recording attempt; made for you and reused by the automatic retries
    * @param {string} [fields.filename]        default: the path's name, else "recording"
    * @param {string} [fields.contentType]     default: from the file extension
-   * @param {boolean} [fields.compact]        the stable compact schema (toneperfect.compact.v1)
+   * @param {boolean} [fields.compact]        the stable compact schema (toneperfect.compact.v2; v1 with TonePerfect-Version: 1)
    * @param {string} [fields.testOutcome]     tp_test_ keys only: one of TEST_OUTCOMES
    * @returns {Promise<Assessment>}
    */

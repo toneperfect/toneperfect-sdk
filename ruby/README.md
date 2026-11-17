@@ -43,7 +43,7 @@ is free and is not a score of zero), `overall` and `scores` (0–100; `nil` = no
 `dimension`, `expected`, `heard`, `score`, `decision`), `billing` (`credits`, `balance_credits`,
 `free_credits`, `source`: `free`, `plan` or `test`), `warnings`, `engine`, `model_version`, `id`, `replayed?`,
 `test?`, and `data`, the JSON as returned (`word["field"]` reads any raw field). Act on `decision`, not on every
-low grade. `compact: true` asks for the `toneperfect.compact.v1` schema; the same methods work on it.
+low grade. `compact: true` asks for the `toneperfect.compact.v2` schema (`v1` with the header `TonePerfect-Version: 1`); the same methods work on it.
 
 ## Errors, retries and timeouts
 

@@ -265,7 +265,7 @@ type EngineRoute struct {
 // Assessment is one POST /v1/assess result. Raw is the JSON body as returned; Decode reads any other field.
 type Assessment struct {
 	ID           string              `json:"id"`
-	Schema       string              `json:"schema"` // toneperfect.compact.v1 for a compact response
+	Schema       string              `json:"schema"` // toneperfect.compact.v2 (v1 with TonePerfect-Version: 1) for a compact response
 	Assessable   bool                `json:"assessable"`
 	Reason       string              `json:"reason"` // why it was not assessable; never show that as a zero score
 	Locale       string              `json:"locale"`
@@ -288,6 +288,9 @@ type Assessment struct {
 
 // Overall is scores.overall (nil when not measured).
 func (a *Assessment) Overall() *float64 { return a.Scores["overall"] }
+
+// IsCompact reports a compact response (any toneperfect.compact.* schema; v2 by default since 2026-11-17).
+func (a *Assessment) IsCompact() bool { return strings.HasPrefix(a.Schema, "toneperfect.compact.") }
 
 // Engine is "primary" or "fallback".
 func (a *Assessment) Engine() string {
@@ -328,7 +331,7 @@ type AssessParams struct {
 	IdempotencyKey string
 	Filename       string // default: the file's name (AssessFile), else "recording"
 	ContentType    string // default: from the file extension
-	Compact        bool   // the stable compact schema (toneperfect.compact.v1)
+	Compact        bool   // the stable compact schema (toneperfect.compact.v2; v1 with TonePerfect-Version: 1)
 	TestOutcome    string // tp_test_ keys only: one of TestOutcomes
 }
 

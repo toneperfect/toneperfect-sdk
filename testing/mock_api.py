@@ -237,7 +237,8 @@ class Handler(BaseHTTPRequestHandler):
                   "warnings": ["Test key: fixed example response. No audio was scored and no credits were charged."],
                   "engine_route": {"engine": "primary", "fallback": False, "reason": None}, "billing": billing}
         if self.headers.get("TonePerfect-Response") == "compact":
-            result = {"schema": "toneperfect.compact.v1", "id": rid, "assessable": result["assessable"], "reason": result["reason"], "locale": language,
+            v1 = str(self.headers.get("TonePerfect-Version") or "").strip().lower() in ("1", "v1", "1.0")
+            result = {"schema": "toneperfect.compact.v1" if v1 else "toneperfect.compact.v2", **({} if v1 else {"response_version": 2}), "id": rid, "assessable": result["assessable"], "reason": result["reason"], "locale": language,
                       "task": result["task"], "model_version": "test-fixture-v1", "scores": {**scores, "completeness": scores.get("integrity")},
                       "words": [{"text": w["word"], "pinyin": w["pinyin"], "score": w["score"], "start_ms": w["start_ms"], "end_ms": w["end_ms"],
                                  "decision": w["decision"], "units": w["phones"]} for w in result["words"]],

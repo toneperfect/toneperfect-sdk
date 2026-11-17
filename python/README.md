@@ -51,7 +51,7 @@ or `ja-JP` (live list: `client.capabilities()`).
 | `data` | The JSON body exactly as returned. `word["field"]` reads any raw field too. |
 
 Act on `decision` (`review`, `uncertain`, `no_correction`), not on every low grade. `compact=True` asks for the
-versioned `toneperfect.compact.v1` schema; the same attributes work on it.
+versioned `toneperfect.compact.v2` schema (`v1` with the header `TonePerfect-Version: 1`); the same attributes work on it.
 
 ## Errors, retries and timeouts
 
