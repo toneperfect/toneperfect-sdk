@@ -63,7 +63,7 @@
     "examples"
   ],
   "bin": {
-    "toneperfect-lint": "./bin/toneperfect-lint.cjs"
+    "toneperfect-lint": "bin/toneperfect-lint.cjs"
   },
   "engines": {
     "node": ">=18"
