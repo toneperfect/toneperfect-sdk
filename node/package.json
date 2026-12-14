@@ -4,7 +4,7 @@
   "description": "Pronunciation assessment API client: sentence, word and phoneme scores in 10 languages, Mandarin initial, final and tone per syllable. TypeScript types, no dependencies.",
   "license": "MIT",
   "author": "TonePerfect <nik@toneperfect.app>",
-  "homepage": "https://api.toneperfect.app/docs",
+  "homepage": "https://api.toneperfect.app/docs?utm_source=sdk_metadata&utm_medium=referral&utm_campaign=node_package_docs",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/toneperfect/toneperfect-sdk.git",

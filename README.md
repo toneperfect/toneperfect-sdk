@@ -1,9 +1,9 @@
 # TonePerfect SDKs
 
-Open-source clients for the [TonePerfect pronunciation assessment API](https://api.toneperfect.app),
+Open-source clients for the [TonePerfect pronunciation assessment API](https://api.toneperfect.app/?utm_source=sdk_readme&utm_medium=referral&utm_campaign=repo_readme_home),
 10 languages: `zh-CN`, `en-US`, `fr-FR`, `es-419`, `de-DE`, `it-IT`, `pt-BR`, `ru-RU`, `ko-KR`, `ja-JP`.
-Send a short scripted recording and the text it should contain, get 0–100 scores for the sentence,
-every word and every sound. Mandarin syllables also get separate initial, final and tone scores.
+Send a recording and the text the learner read to get sentence and word scores. Sound detail varies by language.
+Mandarin syllables also get separate initial, final and tone scores.
 
 All six clients are version **0.3.0** and share one design (see below). Each README's examples run in CI
 (`testing/run_readme_examples.py`).
@@ -17,6 +17,15 @@ All six clients are version **0.3.0** and share one design (see below). Each REA
 | PHP 8.0+ (ext-curl, no deps) | `composer require toneperfect/toneperfect` | [`php/`](php/) |
 | Go 1.21+ (stdlib only) | `go get github.com/toneperfect/toneperfect-sdk/go@v0.3.0` | [`go/`](go/) |
 
+## Score a recording
+
+**New accounts get 50 free credits, no card needed**. To get started, [sign up](https://api.toneperfect.app/signup?utm_source=sdk_readme&utm_medium=referral&utm_campaign=repo_readme_signup), then create
+a key (or a free test key) in the dashboard. Plans from $10/month ([pricing](https://api.toneperfect.app/pricing/?utm_source=sdk_readme&utm_medium=referral&utm_campaign=repo_readme_pricing)).
+For a multipart HTTP request without an SDK, see the [quickstart](https://api.toneperfect.app/quickstart/?utm_source=sdk_readme&utm_medium=referral&utm_campaign=repo_readme_quickstart).
+
+For this Python example, install the package, set `TONEPERFECT_API_KEY` on your server and save the
+[sample pronunciation of 你好](https://api.toneperfect.app/capsule/speech-zh-nihao.ogg) as `hello.ogg`. A test key returns a fixed response.
+
 ```python
 from toneperfect import TonePerfect
 client = TonePerfect()  # reads TONEPERFECT_API_KEY; a tp_test_ key returns fixed example results for free
@@ -24,9 +33,8 @@ result = client.assess("hello.ogg", text="你好", language="zh-CN")
 print(result.assessable, result.overall, result.billing.credits)
 ```
 
-**New accounts get 50 free credits, no card needed**: [sign up](https://api.toneperfect.app/signup), then create
-a key (or a free test key) in the dashboard. Plans from $10/month ([pricing](https://api.toneperfect.app/pricing/)).
-No SDK needed either: the API is one multipart `POST`; see the [quickstart](https://api.toneperfect.app/quickstart/).
+[See how a Mandarin tone changes “sell” to “buy”](https://api.toneperfect.app/mandarin-tone-scoring-api/?utm_source=sdk_readme&utm_medium=referral&utm_campaign=repo_readme_mandarin_tone_scoring_api).
+The example pairs a recording with the expected and heard tones and shows how to read the response.
 
 ## What every client does
 

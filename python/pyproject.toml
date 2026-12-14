@@ -40,8 +40,8 @@ dependencies = []
 
 [project.urls]
 Homepage = "https://api.toneperfect.app"
-Documentation = "https://api.toneperfect.app/docs"
-Quickstart = "https://api.toneperfect.app/quickstart/"
+Documentation = "https://api.toneperfect.app/docs?utm_source=sdk_metadata&utm_medium=referral&utm_campaign=python_package_docs"
+Quickstart = "https://api.toneperfect.app/quickstart/?utm_source=sdk_metadata&utm_medium=referral&utm_campaign=python_package_quickstart"
 Pricing = "https://api.toneperfect.app/pricing/"
 Methodology = "https://api.toneperfect.app/methodology/"
 Repository = "https://github.com/toneperfect/toneperfect-sdk"

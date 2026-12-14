@@ -1,8 +1,8 @@
 # TonePerfect Go client
 
-Client for the [TonePerfect pronunciation assessment API](https://api.toneperfect.app): send a short recording
-and the text it should contain, get 0–100 scores for the sentence, every word and every sound, with Mandarin
-initial, final and tone per syllable. 10 languages. One file, standard library only, Go 1.21+.
+Client for the [TonePerfect pronunciation assessment API](https://api.toneperfect.app/?utm_source=sdk_readme&utm_medium=referral&utm_campaign=go_readme_home). Send a short recording
+and its reference text to get sentence and word scores in 10 languages. Japanese and Korean stop at word level.
+Mandarin adds the initial, final and tone per syllable. The other languages include phoneme feedback. One file, standard library only, Go 1.21+.
 
 ```sh
 go get github.com/toneperfect/toneperfect-sdk/go@v0.3.0
@@ -10,7 +10,7 @@ go get github.com/toneperfect/toneperfect-sdk/go@v0.3.0
 
 ## Try it with a test key
 
-[Sign up](https://api.toneperfect.app/signup) (50 free credits, no card), then in the dashboard open
+[Sign up](https://api.toneperfect.app/signup?utm_source=sdk_readme&utm_medium=referral&utm_campaign=go_readme_signup) (50 free credits, no card), then in the dashboard open
 **API keys** and create a **test key** (`tp_test_…`). A test key runs the real request path but returns a
 fixed example result: it never scores your audio and never spends credits. Swap in a live key
 (`tp_live_…`) for real scores. Keep keys on a server.
@@ -161,4 +161,4 @@ with a 26-second limit: a longer passage comes back on the automatic retry, char
 
 Grades are display scores calibrated per language against native references, not accuracy percentages and not
 comparable across vendors. Every language pack is labelled `experimental` in `/v1/capabilities`.
-Docs: https://api.toneperfect.app/docs · MIT licence · nik@toneperfect.app
+[API reference](https://api.toneperfect.app/docs?utm_source=sdk_readme&utm_medium=referral&utm_campaign=go_readme_docs) · MIT licence · nik@toneperfect.app
