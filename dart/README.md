@@ -4,12 +4,22 @@ Client for the [TonePerfect pronunciation assessment API](https://api.toneperfec
 and its reference text to get sentence and word scores in 10 languages. Japanese and Korean stop at word level.
 Mandarin adds the initial, final and tone per syllable. The other languages include phoneme feedback. Dart 3 and Flutter (`package:http`).
 
-```sh
-dart pub add toneperfect
+## Install from Git
+
+For client 0.3.0, add this entry under `dependencies` in your project's `pubspec.yaml`.
+The `dart` subdirectory contains the package. The version on pub.dev can differ.
+
+```yaml
+dependencies:
+  toneperfect:
+    git:
+      url: https://github.com/toneperfect/toneperfect-sdk.git
+      ref: v0.3.0
+      path: dart
 ```
 
-Keep the API key on a server you control: a Flutter app should send the recording to your backend, which calls
-this API (the [starter projects](https://api.toneperfect.app/starters/?utm_source=sdk_readme&utm_medium=referral&utm_campaign=dart_readme_starters) show one with a Firebase Function).
+Run `dart pub get` or `flutter pub get`. Keep your key on the server. Have Flutter send the recording to your backend, which calls the API.
+The [starter projects](https://api.toneperfect.app/starters/?utm_source=sdk_readme&utm_medium=referral&utm_campaign=dart_readme_starters) include a Firebase Function example.
 
 ## Try it with a test key
 

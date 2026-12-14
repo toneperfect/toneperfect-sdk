@@ -4,8 +4,13 @@ Client for the [TonePerfect pronunciation assessment API](https://api.toneperfec
 and its reference text to get sentence and word scores in 10 languages. Japanese and Korean stop at word level.
 Mandarin adds the initial, final and tone per syllable. The other languages include phoneme feedback. One file, standard library only, Go 1.21+.
 
+## Install in a Go module
+
+The Go module lives in a subdirectory. Use the commit for the repository’s `v0.3.0` release.
+Go records a pseudo-version in `go.mod`. Run this command in a directory with a `go.mod` file.
+
 ```sh
-go get github.com/toneperfect/toneperfect-sdk/go@v0.3.0
+go get github.com/toneperfect/toneperfect-sdk/go@f95b2b0bf570
 ```
 
 ## Try it with a test key

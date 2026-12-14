@@ -4,8 +4,15 @@ Client for the [TonePerfect pronunciation assessment API](https://api.toneperfec
 and its reference text to get sentence and word scores in 10 languages. Japanese and Korean stop at word level.
 Mandarin adds the initial, final and tone per syllable. The other languages include phoneme feedback. Standard library only, Ruby 3.0+.
 
+## Install from source
+
+Use Git and RubyGems with a writable Ruby environment. From a directory without an existing
+`toneperfect-sdk` checkout, build the gem from the release tag and install the local file.
+
 ```sh
-gem install toneperfect
+git clone --depth 1 --branch v0.3.0 https://github.com/toneperfect/toneperfect-sdk.git
+(cd toneperfect-sdk/ruby && gem build toneperfect.gemspec)
+gem install --local ./toneperfect-sdk/ruby/toneperfect-0.3.0.gem --no-document
 ```
 
 ## Try it with a test key

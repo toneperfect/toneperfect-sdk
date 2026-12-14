@@ -4,8 +4,14 @@ Client for the [TonePerfect pronunciation assessment API](https://api.toneperfec
 and its reference text to get sentence and word scores in 10 languages. Japanese and Korean stop at word level.
 Mandarin adds the initial, final and tone per syllable. The other languages include phoneme feedback. PHP 8.0+, ext-curl, no dependencies.
 
+## Install with Composer
+
+In a project with an existing `composer.json`, add this repository as a Composer source.
+The root manifest loads the client from `php/src`. You need Git, Composer and the PHP cURL extension.
+
 ```sh
-composer require toneperfect/toneperfect
+composer config repositories.toneperfect git https://github.com/toneperfect/toneperfect-sdk.git
+composer require toneperfect/toneperfect:0.3.0
 ```
 
 ## Try it with a test key

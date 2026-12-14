@@ -5,17 +5,17 @@ Open-source clients for the [TonePerfect pronunciation assessment API](https://a
 Send a recording and the text the learner read to get sentence and word scores. Sound detail varies by language.
 Mandarin syllables also get separate initial, final and tone scores.
 
-All six clients are version **0.3.0** and share one design (see below). Each README's examples run in CI
-(`testing/run_readme_examples.py`).
+The repository contains all six clients at **0.3.0**. Install Python and Node.js from their registries.
+For the other four, use the source instructions below. CI runs the code examples in each client guide.
 
-| Language | Install | Source |
+| Language | Install 0.3.0 | Guide |
 | --- | --- | --- |
-| Python 3.9+ (stdlib only) | `pip install toneperfect` | [`python/`](python/) |
-| Node.js 18+ (ESM + CJS, types, no deps) | `npm install toneperfect` | [`node/`](node/) |
-| Dart 3 / Flutter | `dart pub add toneperfect` | [`dart/`](dart/) |
-| Ruby 3.0+ (stdlib only) | `gem install toneperfect` | [`ruby/`](ruby/) |
-| PHP 8.0+ (ext-curl, no deps) | `composer require toneperfect/toneperfect` | [`php/`](php/) |
-| Go 1.21+ (stdlib only) | `go get github.com/toneperfect/toneperfect-sdk/go@v0.3.0` | [`go/`](go/) |
+| Python 3.9+ (stdlib only) | `pip install toneperfect==0.3.0` | [Python](python/) |
+| Node.js 18+ (ESM + CJS, types, no deps) | `npm install toneperfect@0.3.0` | [Node.js](node/) |
+| Dart 3 / Flutter | [Use the Git dependency in `pubspec.yaml`](dart/#install-from-git) | [Dart](dart/) |
+| Ruby 3.0+ (stdlib only) | [Build the gem from the release tag](ruby/#install-from-source) | [Ruby](ruby/) |
+| PHP 8.0+ (ext-curl, no deps) | [Add the Git repository to Composer](php/#install-with-composer) | [PHP](php/) |
+| Go 1.21+ (stdlib only) | `go get github.com/toneperfect/toneperfect-sdk/go@f95b2b0bf570` | [Go](go/) |
 
 ## Score a recording
 
