@@ -48,7 +48,7 @@ and are not wrapped.
 - `.assessable` / `.reason` — `false` when the audio could not be meaningfully scored
   (silence, wrong sentence, unreadable). Never show that as a score of zero.
 - `.scores` — `overall` plus per-dimension grades; `null` means the dimension is not
-  supported by the pack (fluency/rhythm are English and French only).
+  supported by the pack. `fluency` and `rhythm` are `null` in every language with the current engine.
 - `.words` — per word/character: `score`, `start_ms`, `end_ms`, `phones[]` with
   `expected`, `heard`, `score`, `decision`. `decision` is one of `review`, `uncertain`, `no_correction`; `unassessable` (no evidence
 for that unit), `partial` (word only partly covered by the phonetic inventory) and
@@ -96,8 +96,8 @@ nik@toneperfect.app for the direct gateway address and pass it as `baseUrl`.
 
 ## Limits
 
-Up to 30 s and 10 MB of audio per request (WAV, MP3, M4A, OGG, WebM); up to 40 words
-(100 Mandarin characters) of reference text; two concurrent requests per account;
+Up to 120 s and 8 MB (8,000,000 bytes) of audio per request (WAV, MP3, M4A, OGG, WebM; a request body over 8 MiB is
+refused by the website proxy with a bare HTTP 400); up to 320 words (600 Mandarin characters) of reference text; two concurrent requests per account;
 scripted speech only — the learner reads the text you send. Audio is deleted after
 scoring; results are kept for 24 hours for idempotent replays.
 

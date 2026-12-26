@@ -5,7 +5,9 @@ Thin, open-source clients for the [TonePerfect pronunciation assessment API](htt
 Send a short scripted recording and the text it should contain, get 0–100 scores for the sentence,
 every word and every sound. Mandarin syllables also get separate initial, final and tone scores.
 
-| Language | Install | Source |
+The Dart package was published in the earlier run. The Node package [toneperfect 0.1.0](https://www.npmjs.com/package/toneperfect) is published and its registry installation has been verified. Other registry commands below are intended for after publication; source is available locally.
+
+| Language | Install after publication | Source |
 | --- | --- | --- |
 | Python 3.9+ (stdlib only) | `pip install toneperfect` | [`python/`](python/) |
 | Node.js 18+ (ESM + CJS, no deps, types) | `npm install toneperfect` | [`node/`](node/) |

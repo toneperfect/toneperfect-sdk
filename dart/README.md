@@ -69,7 +69,7 @@ Errors are typed: `AuthenticationError` (401), `PaymentRequiredError` (402:
 
 ## Limits
 
-Up to 30 s and 10 MB of audio (WAV, MP3, M4A, OGG, WebM), scripted speech only, two
+Up to 120 s and 8 MB (8,000,000 bytes) of audio (WAV, MP3, M4A, OGG, WebM), scripted speech only, two
 concurrent requests per account. Grades are display scores calibrated per language,
 not accuracy percentages; every language pack is labelled `experimental` in
 `/v1/capabilities`. See the [methodology](https://api.toneperfect.app/methodology/).
